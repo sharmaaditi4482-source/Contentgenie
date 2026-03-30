@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ContentGenie ✨</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">✨ ContentGenie</div>
+        <p class="tagline">Turn any photo or idea into a viral social media post</p>
+    </header>
+
+    <main class="container">
+        <div class="card">
+
+            <!-- STEP 1: Input -->
+            <section class="input-section">
+                <h2 class="section-title">📝 Step 1: Your Content</h2>
+
+                <div class="toggle-group">
+                    <button class="toggle-btn active" id="btnImage" onclick="switchTab('image')">🖼️ Upload
+                        Image</button>
+                    <button class="toggle-btn" id="btnText" onclick="switchTab('text')">💬 Type a Topic</button>
+                </div>
+
+                <!-- Image Upload Tab -->
+                <div id="imageTab" class="tab-content">
+                    <label class="upload-box" for="imageInput" id="uploadBox">
+                        <div class="upload-placeholder" id="uploadPlaceholder">
+                            <span class="upload-icon">📁</span>
+                            <p>Click to upload an image</p>
+                            <p class="upload-hint">JPG, PNG, WEBP supported</p>
+                        </div>
+                        <img id="imagePreview" class="image-preview hidden" alt="Preview" />
+                    </label>
+                    <input type="file" id="imageInput" accept="image/*" onchange="handleImageUpload(event)" hidden />
+                    <button class="remove-btn hidden" id="removeImageBtn" onclick="removeImage()">✕ Remove
+                        Image</button>
+                </div>
+
+                <!-- Text Tab -->
+                <div id="textTab" class="tab-content hidden">
+                    <textarea id="topicInput" class="textarea"
+                        placeholder="e.g. Launched my new bakery in Mumbai! Fresh sourdough every morning 🍞"
+                        rows="4"></textarea>
+                </div>
+            </section>
+
+            <!-- STEP 2: Platform -->
+            <section class="options-section">
+                <h2 class="section-title">📱 Step 2: Choose Platform</h2>
+                <div class="option-group" id="platformGroup">
+                    <button class="option-btn active" data-value="Instagram" onclick="selectOption('platform', this)">📸
+                        Instagram</button>
+                    <button class="option-btn" data-value="Twitter" onclick="selectOption('platform', this)">🐦
+                        Twitter/X</button>
+                    <button class="option-btn" data-value="LinkedIn" onclick="selectOption('platform', this)">💼
+                        LinkedIn</button>
+                </div>
+            </section>
+
+            <!-- STEP 3: Tone -->
+            <section class="options-section">
+                <h2 class="section-title">🎭 Step 3: Choose Tone</h2>
+                <div class="option-group" id="toneGroup">
+                    <button class="option-btn active" data-value="Funny" onclick="selectOption('tone', this)">😂
+                        Funny</button>
+                    <button class="option-btn" data-value="Professional" onclick="selectOption('tone', this)">💼
+                        Professional</button>
+                    <button class="option-btn" data-value="Viral" onclick="selectOption('tone', this)">🔥 Viral</button>
+                </div>
+            </section>
+
+            <!-- Generate Button -->
+            <button class="generate-btn" id="generateBtn" onclick="generateCaption()">
+                ✨ Generate Caption
+            </button>
+
+            <!-- Loader -->
+            <div class="loader hidden" id="loader">
+                <div class="spinner"></div>
+                <p>ContentGenie is thinking... 🤔</p>
+            </div>
+
+            <!-- Error -->
+            <div class="error-box hidden" id="errorBox">
+                <p id="errorText">Something went wrong.</p>
+            </div>
+
+            <!-- Output -->
+            <section class="output-section hidden" id="outputSection">
+                <h2 class="section-title">🎉 Your Caption is Ready!</h2>
+                <div class="output-box">
+                    <p id="captionOutput"></p>
+                </div>
+                <button class="copy-btn" id="copyBtn" onclick="copyCaption()">
+                    📋 Copy to Clipboard
+                </button>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>Built with ❤️ using Node.js + Express + Google Gemini AI</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
